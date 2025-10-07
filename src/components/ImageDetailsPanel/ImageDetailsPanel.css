@@ -1,0 +1,137 @@
+.image-details-panel {
+  background: rgba(17, 24, 39, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  padding: 1.25rem;
+  flex-shrink: 0;
+  color: #f9fafb;
+  box-shadow: 0 -12px 30px rgba(15, 23, 42, 0.45);
+}
+
+.image-details-content {
+  display: grid;
+  gap: 1.25rem;
+  color: inherit;
+}
+
+.image-details-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.image-details-filename {
+  display: block;
+  font-size: 0.95rem;
+  color: #f9fafb;
+  word-break: break-all;
+}
+
+.image-details-status {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.image-details-section h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+}
+
+
+.image-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+
+.image-details-selection {
+  font-size: 0.8rem;
+  color: #e5e7eb;
+}
+.image-details-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(59, 130, 246, 0.15);
+  color: #bfdbfe;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.image-details-empty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(148, 163, 184, 0.15);
+  color: #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.75rem;
+}
+
+
+.image-details-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  color: #fcd34d;
+  font-size: 0.8rem;
+}
+
+.image-details-feedback button {
+  background: transparent;
+  border: 1px solid rgba(250, 204, 21, 0.5);
+  color: inherit;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.image-details-feedback button:hover {
+  background: rgba(250, 204, 21, 0.2);
+}
+
+.image-undo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fcd34d;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.image-undo-btn:hover:not(:disabled) {
+  background: rgba(251, 191, 36, 0.16);
+  transform: translateY(-1px);
+}
+
+.image-undo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 768px) {
+  .preview-thumb {
+    width: 76px;
+    height: 58px;
+  }
+}

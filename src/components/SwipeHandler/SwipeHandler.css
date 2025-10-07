@@ -1,0 +1,135 @@
+.swipe-handler {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.swipe-handler.dragging {
+  cursor: grabbing;
+}
+
+.swipe-indicator {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  pointer-events: none;
+  animation: swipeIndicatorPulse 0.3s ease-out;
+}
+
+@keyframes swipeIndicatorPulse {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.swipe-indicator-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  border: 2px solid;
+  min-width: 120px;
+  text-align: center;
+}
+
+.swipe-icon {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.swipe-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Direction-specific colors */
+.swipe-indicator-left .swipe-indicator-content {
+  border-color: #f59e0b;
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.swipe-indicator-up .swipe-indicator-content {
+  border-color: #10b981;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.swipe-indicator-right .swipe-indicator-content {
+  border-color: #2563eb;
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+.swipe-indicator-down .swipe-indicator-content {
+  border-color: #ef4444;
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Visual feedback during swipe */
+.swipe-handler.swipe-left {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.1) 0%, transparent 20%);
+}
+
+.swipe-handler.swipe-right {
+  background: linear-gradient(270deg, rgba(37, 99, 235, 0.1) 0%, transparent 20%);
+}
+
+.swipe-handler.swipe-up {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, transparent 20%);
+}
+
+.swipe-handler.swipe-down {
+  background: linear-gradient(0deg, rgba(239, 68, 68, 0.1) 0%, transparent 20%);
+}
+
+/* Prevent text selection during swipe */
+.swipe-handler * {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Touch optimizations */
+@media (hover: none) {
+  .swipe-handler {
+    touch-action: manipulation;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .swipe-indicator-content {
+    padding: 1rem;
+    min-width: 100px;
+  }
+
+  .swipe-icon {
+    font-size: 1.5rem;
+  }
+
+  .swipe-text {
+    font-size: 0.8rem;
+  }
+}
