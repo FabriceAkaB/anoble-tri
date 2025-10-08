@@ -5,6 +5,7 @@ import {
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import sharp from 'sharp';
+import pLimit from 'p-limit';
 import {
   s3Client,
   MANIFEST_BUCKET,
@@ -524,7 +525,6 @@ export const generateThumbnailsForMatch = async (matchName, progressCallback) =>
       1
     );
 
-    let pointer = 0;
     let manifestModified = manifestModifiedDuringSync;
 
     const processPhoto = async (photo) => {
@@ -590,23 +590,10 @@ export const generateThumbnailsForMatch = async (matchName, progressCallback) =>
         });
       }
     };
-
-    const runWorker = async () => {
-      while (true) {
-        if (pointer >= candidates.length) {
-          return;
-        }
-        const index = pointer;
-        pointer += 1;
-        const photo = candidates[index];
-        if (!photo) continue; // eslint-disable-line no-continue
-        await processPhoto(photo);
-      }
-    };
-
-    const workerCount = Math.min(concurrency, candidates.length);
-    const workers = Array.from({ length: workerCount }, runWorker);
-    await Promise.all(workers);
+    const limit = pLimit(concurrency);
+    await Promise.all(
+      candidates.map((photo) => limit(() => processPhoto(photo)))
+    );
 
     if (manifestModified) {
       await uploadManifest(matchName, manifest);

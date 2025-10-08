@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import TopBar from '../TopBar/TopBar';
 import ImageViewer from '../ImageViewer/ImageViewer';
 import TagGalleryModal from '../TagGalleryModal/TagGalleryModal';
@@ -83,6 +83,9 @@ const PhotoSorter = ({ prefix, mode = 'standard', onBack, onLoading, onError }) 
     append: false,
     source: null,
   });
+  const filesRef = useRef([]);
+  const hiResCacheRef = useRef(new Set());
+  const persistQueueRef = useRef(Promise.resolve());
 
   const applyManifest = useCallback((incomingManifest, fileListOverride) => {
     if (!incomingManifest) return;
@@ -385,7 +388,8 @@ const PhotoSorter = ({ prefix, mode = 'standard', onBack, onLoading, onError }) 
     return resolvedUrls;
   }, [signedUrls]);
 
-  const persistManifest = useCallback(async (nextManifest) => {
+  const persistManifest = useCallback(async (nextManifest, options = {}) => {
+    const { reuseFileList = true } = options;
     try {
       const response = await fetch(`/api/match/${prefix}/manifest`, {
         method: 'PUT',
@@ -399,12 +403,20 @@ const PhotoSorter = ({ prefix, mode = 'standard', onBack, onLoading, onError }) 
 
       const data = await response.json();
       const savedManifest = data.manifest || nextManifest;
-      applyManifest(savedManifest);
+      applyManifest(savedManifest, reuseFileList ? filesRef.current : undefined);
     } catch (error) {
       console.error('Error updating manifest:', error);
       onError('Failed to save changes');
     }
   }, [prefix, onError, applyManifest]);
+
+  const schedulePersist = useCallback((nextManifest) => {
+    persistQueueRef.current = persistQueueRef.current
+      .then(() => persistManifest(nextManifest, { reuseFileList: true }))
+      .catch((error) => {
+        console.error('Persist queue error:', error);
+      });
+  }, [persistManifest]);
 
   const executeAction = useCallback(async (action) => {
     if (!manifest || files.length === 0) return;
@@ -901,6 +913,20 @@ const PhotoSorter = ({ prefix, mode = 'standard', onBack, onLoading, onError }) 
         .filter(Boolean);
     });
   }, [tags]);
+
+  useEffect(() => {
+    filesRef.current = files;
+  }, [files]);
+
+  const markHiResCached = useCallback((key) => {
+    if (!key) return;
+    hiResCacheRef.current.add(key);
+  }, []);
+
+  const isHiResCached = useCallback((key) => {
+    if (!key) return false;
+    return hiResCacheRef.current.has(key);
+  }, []);
 
   const handleTagReorder = useCallback(
     async (nextOrder) => {
